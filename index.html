@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prethyud Sunija Rejil — Developer &amp; IT Portfolio</title>
+  <meta name="description" content="Portfolio of Prethyud Sunija Rejil: software development, AI projects, and IT support." />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #111a2e;
+      --card: #141f36;
+      --line: #24324f;
+      --text: #e8eefc;
+      --muted: #9fb0cf;
+      --accent: #4fd1c5;
+      --accent-2: #7c9cff;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1080px, 92%); margin: 0 auto; }
+    #bg-stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.65; }
+    main, footer { position: relative; z-index: 1; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11, 18, 32, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .logo { font-weight: 700; letter-spacing: 0.5px; font-size: 1.05rem; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--muted); font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero { position: relative; padding: 96px 0 84px; min-height: 520px; overflow: hidden; }
+    .hero .wrap-inner { position: relative; z-index: 2; }
+    #galaxy { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(90deg, rgba(11,18,32,0.94) 0%, rgba(11,18,32,0.72) 42%, rgba(11,18,32,0.18) 78%, rgba(11,18,32,0.05) 100%);
+    }
+    .hero h1, .hero p, .hero .eyebrow, .hero .cta-row { position: relative; }
+    .hero h1, .hero p { text-shadow: 0 2px 18px rgba(11, 18, 32, 0.9); }
+    .eyebrow {
+      display: inline-block; font-size: 0.8rem; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--accent);
+      border: 1px solid rgba(79, 209, 197, 0.35);
+      background: rgba(79, 209, 197, 0.08);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; }
+    h1 em { font-style: normal; color: var(--accent); }
+    .hero p { color: var(--muted); max-width: 620px; font-size: 1.05rem; margin: 0 0 28px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 11px 20px; border-radius: 10px;
+      font-weight: 600; font-size: 0.95rem; transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #06231f; }
+    .btn-primary:hover { background: #6ee7dc; }
+    .btn-ghost { border: 1px solid var(--line); color: var(--text); background: var(--bg-soft); }
+    .btn-ghost:hover { border-color: var(--accent); }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    section[id] { scroll-margin-top: 72px; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { font-size: 1.6rem; margin: 0 0 6px; }
+    .section-head p { color: var(--muted); margin: 0; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
+    .panel {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .panel h3 { margin-top: 0; font-size: 1.05rem; }
+    .panel p { color: var(--muted); margin: 0 0 12px; }
+    .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .facts li { color: var(--muted); font-size: 0.95rem; }
+    .facts strong { color: var(--text); font-weight: 600; }
+
+    /* Skills */
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      background: var(--bg-soft); border: 1px solid var(--line);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.9rem; color: var(--text);
+    }
+    .chip.accent { border-color: rgba(124, 156, 255, 0.45); color: var(--accent-2); }
+
+    /* 3D skill orbit */
+    .skill-orbit { position: relative; }
+    .skill-stage { position: relative; height: 460px; overflow: hidden; margin: 0 -12px; }
+    .skill-orbit.is-3d .chips { display: none; }
+    .skill-orbit.is-3d .chip {
+      white-space: nowrap;
+      background: rgba(20, 31, 54, 0.92);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--line);
+      padding: 9px 16px;
+      font-size: 0.92rem;
+    }
+    .skill-orbit.is-3d .chip.accent { border-color: rgba(124, 156, 255, 0.55); color: var(--accent-2); }
+
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .project:hover { border-color: rgba(79, 209, 197, 0.5); }
+
+    /* 3D project carousel */
+    .carousel-stage { position: relative; height: 560px; overflow: hidden; margin: 0 -12px; cursor: grab; touch-action: pan-y; }
+    .carousel-stage:active { cursor: grabbing; }
+    .carousel.is-3d .projects { display: none; }
+    .carousel.is-3d .project {
+      width: 380px; height: 480px; margin: 0; padding: 26px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5);
+      backface-visibility: hidden;
+      border-color: rgba(79, 209, 197, 0.22);
+    }
+    .carousel.is-3d .project.is-front {
+      border-color: rgba(79, 209, 197, 0.6);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 22px rgba(79, 209, 197, 0.12);
+    }
+    .carousel.is-3d .project .tag { font-size: 0.8rem; margin-bottom: 10px; }
+    .carousel.is-3d .project h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .carousel.is-3d .project p { font-size: 0.95rem; margin-bottom: 14px; }
+    .carousel.is-3d .project .stack span { font-size: 0.82rem; padding: 5px 10px; }
+    .carousel.is-3d .project .links { font-size: 0.98rem; }
+    .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
+    .carousel-controls button {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--bg-soft); color: var(--text); border: 1px solid var(--line);
+      font-size: 1.2rem; cursor: pointer; line-height: 1;
+    }
+    .carousel-controls button:hover { border-color: var(--accent); color: var(--accent); }
+    .carousel-hint { color: var(--muted); font-size: 0.85rem; }
+    .project .tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 10px; }
+    .project h3 { margin: 0 0 10px; font-size: 1.15rem; }
+    .project p { color: var(--muted); font-size: 0.95rem; margin: 0 0 16px; flex-grow: 1; }
+    .project .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .project .stack span {
+      font-size: 0.78rem; color: var(--muted); background: var(--bg-soft);
+      border: 1px solid var(--line); padding: 3px 9px; border-radius: 6px;
+    }
+    .project .links { display: flex; gap: 16px; font-size: 0.9rem; font-weight: 600; }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact p { color: var(--muted); max-width: 540px; margin: 0 auto 24px; }
+    .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
+
+    @media (max-width: 760px) {
+      .about-grid, .projects { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 56px 0 44px; }
+      .carousel-stage { height: 540px; }
+      .carousel.is-3d .project { width: 340px; height: 480px; padding: 24px; }
+      .carousel.is-3d .project h3 { font-size: 1.15rem; }
+      .carousel.is-3d .project p { font-size: 0.95rem; }
+      .skill-stage { height: 410px; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bg-stars" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="logo">P<span>.</span></div>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <canvas id="galaxy" aria-hidden="true"></canvas>
+      <div class="wrap wrap-inner">
+        <div class="eyebrow">Developer &amp; IT</div>
+        <h1>Hi, I'm Prethyud. I build <em>software</em> and fix <em>systems</em>.</h1>
+        <p>
+          I hold an Advanced Diploma in Computer Programming and Analysis.
+          I build web apps and AI-powered tools with Python and JavaScript,
+          and I document real IT troubleshooting in a hands-on homelab.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">View my projects</a>
+          <a class="btn btn-ghost" href="https://github.com/eldiablo67" target="_blank" rel="noopener">GitHub profile</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="wrap">
+      <div class="section-head">
+        <h2>About me</h2>
+        <p>A quick overview.</p>
+      </div>
+      <div class="about-grid">
+        <div class="panel">
+          <h3>What I do</h3>
+          <p>
+            I write code and solve problems. I have built a Python browser-automation project
+            with tests and a real README, a full expense tracking web app, and a collection of
+            documented IT support cases.
+          </p>
+          <p>
+            I am looking for my first role as a junior software developer, junior AI engineer,
+            or IT support technician. I learn fast and I show my work.
+          </p>
+        </div>
+        <div class="panel">
+          <h3>Quick facts</h3>
+          <ul class="facts">
+            <li><strong>Education:</strong> Advanced Diploma in Computer Programming and Analysis</li>
+            <li><strong>Focus:</strong> Web development, AI tools, IT support</li>
+            <li><strong>Location:</strong> Open to on-site and remote roles</li>
+            <li><strong>GitHub:</strong> <a href="https://github.com/eldiablo67" target="_blank" rel="noopener">eldiablo67</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="wrap">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <p>Tools and knowledge I use.</p>
+      </div>
+      <div class="skill-orbit" id="skill-orbit">
+      <div class="skill-stage" id="skill-stage"></div>
+      <div class="chips" id="skills-list">
+        <span class="chip accent">Python</span>
+        <span class="chip accent">JavaScript</span>
+        <span class="chip">React</span>
+        <span class="chip">HTML &amp; CSS</span>
+        <span class="chip">Playwright</span>
+        <span class="chip">Git &amp; GitHub</span>
+        <span class="chip">REST APIs</span>
+        <span class="chip">LLM / AI APIs</span>
+        <span class="chip">Windows 11</span>
+        <span class="chip">Microsoft 365</span>
+        <span class="chip">Networking basics (DNS, TCP/IP, DHCP)</span>
+        <span class="chip">Troubleshooting &amp; documentation</span>
+      </div>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <p>Real work I have built.</p>
+      </div>
+      <div class="carousel" id="project-carousel">
+      <div class="carousel-stage" id="carousel-stage"></div>
+      <div class="projects" id="projects-grid">
+
+        <article class="project">
+          <div class="tag">Python · Automation</div>
+          <h3>Marketplace Scraper &amp; Code Review</h3>
+          <p>
+            A Python tool that drives a real headless browser to collect listings, handles login
+            and consent, pulls full listing details, removes duplicates, and exports clean CSV and
+            JSON. Includes a test suite and a detailed README.
+          </p>
+          <div class="stack"><span>Python</span><span>Playwright</span><span>pytest</span><span>CLI</span></div>
+          <div class="links">
+            <a href="https://github.com/eldiablo67/marketplace-code-review" target="_blank" rel="noopener">View code →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="tag">Web App · JavaScript</div>
+          <h3>Expense Tracker</h3>
+          <p>
+            A web app that lets users log expenses, sort and filter them, and see spending by
+            category. Built for a web programming project with a responsive interface.
+          </p>
+          <div class="stack"><span>JavaScript</span><span>HTML</span><span>SCSS</span></div>
+          <div class="links">
+            <a href="https://github.com/eldiablo67/webprogrammingproject-expenseapp" target="_blank" rel="noopener">View code →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="tag">IT Support · Documentation</div>
+          <h3>IT Support Homelab</h3>
+          <p>
+            Hands-on troubleshooting cases with diagnostic evidence and verified fixes. Includes a
+            written case study of a DNS resolution failure, how it was found, and how it was resolved.
+          </p>
+          <div class="stack"><span>Windows</span><span>Networking</span><span>DNS</span><span>Support</span></div>
+          <div class="links">
+            <a href="https://github.com/eldiablo67/it-support-homelab" target="_blank" rel="noopener">View case studies →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="tag">Creative · Web</div>
+          <h3>Retro Portfolio</h3>
+          <p>
+            An interactive personal portfolio built with three.js and modern front-end tooling,
+            focused on a retro look and smooth motion.
+          </p>
+          <div class="stack"><span>three.js</span><span>JavaScript</span><span>React</span><span>Vite</span></div>
+          <div class="links">
+            <a href="https://github.com/eldiablo67/retroportofolio" target="_blank" rel="noopener">View code →</a>
+          </div>
+        </article>
+
+      </div>
+      <div class="carousel-controls">
+        <button id="carousel-prev" aria-label="Previous project">‹</button>
+        <span class="carousel-hint">Drag to spin</span>
+        <button id="carousel-next" aria-label="Next project">›</button>
+      </div>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap contact">
+      <div class="section-head">
+        <h2>Let's talk</h2>
+      </div>
+      <p>I am open to junior developer, AI, and IT support roles. Reach me through GitHub or email.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:prethydsr@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://github.com/eldiablo67" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/prethyud-sunija-rejil-91668637a/" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built by Prethyud Sunija Rejil · <a href="https://github.com/eldiablo67" target="_blank" rel="noopener">github.com/eldiablo67</a>
+  </footer>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { CSS3DRenderer, CSS3DObject } from 'three/addons/renderers/CSS3DRenderer.js';
+
+    const canvas = document.getElementById('galaxy');
+    const hero = canvas.parentElement;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, hero.clientWidth / hero.clientHeight, 0.1, 100);
+    camera.position.set(0, 0.6, 4.2);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(hero.clientWidth, hero.clientHeight);
+
+    // Spiral galaxy made of particles
+    const COUNT = 12000;
+    const RADIUS = 2.4;
+    const BRANCHES = 4;
+    const SPIN = 1.15;
+    const RANDOMNESS = 0.42;
+    const RANDOM_POWER = 2.6;
+
+    const positions = new Float32Array(COUNT * 3);
+    const colors = new Float32Array(COUNT * 3);
+    const inside = new THREE.Color('#7c9cff');
+    const outside = new THREE.Color('#4fd1c5');
+
+    for (let i = 0; i < COUNT; i++) {
+      const r = Math.pow(Math.random(), 1.4) * RADIUS;
+      const branch = (i % BRANCHES) / BRANCHES * Math.PI * 2;
+      const spin = r * SPIN;
+
+      const rx = Math.pow(Math.random(), RANDOM_POWER) * (Math.random() < 0.5 ? 1 : -1) * RANDOMNESS * r;
+      const ry = Math.pow(Math.random(), RANDOM_POWER) * (Math.random() < 0.5 ? 1 : -1) * RANDOMNESS * r * 0.45;
+      const rz = Math.pow(Math.random(), RANDOM_POWER) * (Math.random() < 0.5 ? 1 : -1) * RANDOMNESS * r;
+
+      positions[i * 3]     = Math.cos(branch + spin) * r + rx;
+      positions[i * 3 + 1] = ry + (Math.random() - 0.5) * 0.12;
+      positions[i * 3 + 2] = Math.sin(branch + spin) * r + rz;
+
+      const mixed = inside.clone().lerp(outside, r / RADIUS);
+      colors[i * 3]     = mixed.r;
+      colors[i * 3 + 1] = mixed.g;
+      colors[i * 3 + 2] = mixed.b;
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    const material = new THREE.PointsMaterial({
+      size: 0.022,
+      sizeAttenuation: true,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.95,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+
+    const galaxy = new THREE.Points(geometry, material);
+    galaxy.rotation.x = 0.45;
+    galaxy.position.x = 1.35;
+    galaxy.position.y = 0.05;
+    scene.add(galaxy);
+
+    // A few bright star points in the background
+    const starGeo = new THREE.BufferGeometry();
+    const starPos = new Float32Array(500 * 3);
+    for (let i = 0; i < 500; i++) {
+      starPos[i * 3]     = (Math.random() - 0.5) * 12;
+      starPos[i * 3 + 1] = (Math.random() - 0.5) * 7;
+      starPos[i * 3 + 2] = -Math.random() * 6 - 1;
+    }
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xbcd0ff, size: 0.018, transparent: true, opacity: 0.7 }));
+    scene.add(stars);
+
+    let targetX = 0, targetY = 0;
+    window.addEventListener('pointermove', (e) => {
+      targetX = (e.clientX / window.innerWidth - 0.5) * 0.35;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 0.25;
+    }, { passive: true });
+
+    function resize() {
+      const w = hero.clientWidth;
+      const h = hero.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    window.addEventListener('resize', resize);
+
+    const clock = new THREE.Clock();
+    function animate() {
+      const t = clock.getElapsedTime();
+      if (!reduceMotion) {
+        galaxy.rotation.y = t * 0.12;
+        galaxy.rotation.z = Math.sin(t * 0.08) * 0.05;
+        stars.rotation.y = t * 0.01;
+      }
+      // Gentle parallax follow from mouse
+      galaxy.rotation.x += ((0.45 + targetY) - galaxy.rotation.x) * 0.03;
+      camera.position.x += ((targetX * 0.6) - camera.position.x) * 0.04;
+      camera.lookAt(0.4, 0, 0);
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    /* ---------- Page-wide drifting star field ---------- */
+    const starCanvas = document.getElementById('bg-stars');
+    const starScene = new THREE.Scene();
+    const starCamera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 120);
+    starCamera.position.z = 10;
+    const starRenderer = new THREE.WebGLRenderer({ canvas: starCanvas, alpha: true, antialias: false });
+    starRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    starRenderer.setSize(window.innerWidth, window.innerHeight);
+
+    const SKY_COUNT = 1800;
+    const skyPos = new Float32Array(SKY_COUNT * 3);
+    const skyCol = new Float32Array(SKY_COUNT * 3);
+    const skyA = new THREE.Color('#7c9cff');
+    const skyB = new THREE.Color('#4fd1c5');
+    for (let i = 0; i < SKY_COUNT; i++) {
+      skyPos[i * 3] = (Math.random() - 0.5) * 36;
+      skyPos[i * 3 + 1] = (Math.random() - 0.5) * 36;
+      skyPos[i * 3 + 2] = -Math.random() * 26;
+      const c = skyA.clone().lerp(skyB, Math.random());
+      skyCol[i * 3] = c.r; skyCol[i * 3 + 1] = c.g; skyCol[i * 3 + 2] = c.b;
+    }
+    const skyGeo = new THREE.BufferGeometry();
+    skyGeo.setAttribute('position', new THREE.BufferAttribute(skyPos, 3));
+    skyGeo.setAttribute('color', new THREE.BufferAttribute(skyCol, 3));
+    const sky = new THREE.Points(skyGeo, new THREE.PointsMaterial({
+      size: 0.055, sizeAttenuation: true, vertexColors: true,
+      transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending
+    }));
+    starScene.add(sky);
+
+    window.addEventListener('resize', () => {
+      starCamera.aspect = window.innerWidth / window.innerHeight;
+      starCamera.updateProjectionMatrix();
+      starRenderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    let scrollTarget = 0;
+    window.addEventListener('scroll', () => { scrollTarget = window.scrollY * 0.0016; }, { passive: true });
+
+    function animateSky() {
+      if (!reduceMotion) sky.rotation.z += 0.00025;
+      starCamera.position.y += ((scrollTarget * 3) - starCamera.position.y) * 0.05;
+      starCamera.position.z = 10 + scrollTarget * 2;
+      starRenderer.render(starScene, starCamera);
+      requestAnimationFrame(animateSky);
+    }
+    animateSky();
+
+    /* ---------- 3D project carousel ---------- */
+    const carousel = document.getElementById('project-carousel');
+    const stage = document.getElementById('carousel-stage');
+    const cardEls = Array.from(document.querySelectorAll('#projects-grid .project'));
+
+    if (carousel && stage && cardEls.length) {
+      carousel.classList.add('is-3d');
+
+      const cScene = new THREE.Scene();
+      const cCamera = new THREE.PerspectiveCamera(45, stage.clientWidth / stage.clientHeight, 1, 8000);
+      cCamera.position.set(0, 0, 1350);
+
+      const cRenderer = new CSS3DRenderer();
+      cRenderer.setSize(stage.clientWidth, stage.clientHeight);
+      stage.appendChild(cRenderer.domElement);
+
+      const ring = new THREE.Group();
+      cScene.add(ring);
+
+      const count = cardEls.length;
+      const step = (Math.PI * 2) / count;
+      const radius = 350;
+      const items = [];
+
+      cardEls.forEach((el, i) => {
+        el.remove();
+        const angle = i * step;
+        const obj = new CSS3DObject(el);
+        obj.position.set(Math.sin(angle) * radius, 0, Math.cos(angle) * radius);
+        obj.rotation.y = angle;
+        ring.add(obj);
+        items.push({ el, angle });
+      });
+
+      let current = 0;
+      let target = 0;
+      let dragging = false;
+      let lastX = 0;
+      let hovering = false;
+
+      const prevBtn = document.getElementById('carousel-prev');
+      const nextBtn = document.getElementById('carousel-next');
+      if (prevBtn) prevBtn.addEventListener('click', () => { target -= step; });
+      if (nextBtn) nextBtn.addEventListener('click', () => { target += step; });
+
+      stage.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        lastX = e.clientX;
+        try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      stage.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        lastX = e.clientX;
+        target += dx * 0.011;
+      });
+      const endDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        target = Math.round(target / step) * step; // settle on the nearest card
+        try { stage.releasePointerCapture(e.pointerId); } catch (_) {}
+      };
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+      stage.addEventListener('pointerenter', () => { hovering = true; });
+      stage.addEventListener('pointerleave', () => { hovering = false; });
+
+      function resizeCarousel() {
+        const w = stage.clientWidth;
+        const h = stage.clientHeight;
+        cCamera.aspect = w / h;
+        cCamera.position.z = 1350;
+        ring.scale.setScalar(w < 640 ? 0.7 : 1);
+        cCamera.updateProjectionMatrix();
+        cRenderer.setSize(w, h);
+      }
+      window.addEventListener('resize', resizeCarousel);
+      resizeCarousel();
+
+      const cClock = new THREE.Clock();
+      let autoWait = 0;
+      function animateCarousel() {
+        const dt = cClock.getDelta();
+        if (!reduceMotion && !dragging && !hovering) {
+          autoWait += dt;
+          if (autoWait > 4.5) { target += step; autoWait = 0; } // advance to the next card
+        }
+        current += (target - current) * 0.09;
+        ring.rotation.y = current;
+
+        items.forEach(({ el, angle }) => {
+          const facing = Math.cos(angle + current); // 1 = front, -1 = back
+          const isFront = facing > 0.55;
+          el.style.opacity = String(0.48 + 0.52 * Math.max(0, (facing + 1) / 2));
+          el.style.pointerEvents = isFront ? 'auto' : 'none';
+          el.classList.toggle('is-front', isFront);
+        });
+
+        cRenderer.render(cScene, cCamera);
+        requestAnimationFrame(animateCarousel);
+      }
+      animateCarousel();
+    }
+
+    /* ---------- 3D skill orbit ---------- */
+    const orbitWrap = document.getElementById('skill-orbit');
+    const orbitStage = document.getElementById('skill-stage');
+    const chipEls = Array.from(document.querySelectorAll('#skills-list .chip'));
+
+    if (orbitWrap && orbitStage && chipEls.length) {
+      orbitWrap.classList.add('is-3d');
+
+      const sScene = new THREE.Scene();
+      const sCamera = new THREE.PerspectiveCamera(45, orbitStage.clientWidth / orbitStage.clientHeight, 1, 6000);
+      sCamera.position.set(0, 0, 820);
+
+      const sRenderer = new CSS3DRenderer();
+      sRenderer.setSize(orbitStage.clientWidth, orbitStage.clientHeight);
+      orbitStage.appendChild(sRenderer.domElement);
+
+      const orbit = new THREE.Group();
+      sScene.add(orbit);
+
+      const ORBIT_R = 380;
+      const chipCount = chipEls.length;
+      const nodes = [];
+
+      chipEls.forEach((el, i) => {
+        el.remove();
+        const y = 1 - (i / Math.max(1, chipCount - 1)) * 2;
+        const rad = Math.sqrt(Math.max(0, 1 - y * y));
+        const theta = i * 2.39996323; // golden angle spreads labels evenly
+        const px = Math.cos(theta) * rad * ORBIT_R;
+        const pz = Math.sin(theta) * rad * ORBIT_R;
+        const obj = new CSS3DObject(el);
+        obj.position.set(px, y * ORBIT_R * 0.58, pz);
+        orbit.add(obj);
+        nodes.push({ el, obj, x: px, z: pz });
+      });
+
+      let pointerX = 0, pointerY = 0, camX = 0, camY = 0;
+      orbitStage.addEventListener('pointermove', (e) => {
+        const r = orbitStage.getBoundingClientRect();
+        pointerX = ((e.clientX - r.left) / r.width - 0.5) * 190;
+        pointerY = ((e.clientY - r.top) / r.height - 0.5) * 110;
+      }, { passive: true });
+      orbitStage.addEventListener('pointerleave', () => { pointerX = 0; pointerY = 0; });
+
+      function resizeOrbit() {
+        const w = orbitStage.clientWidth;
+        const h = orbitStage.clientHeight;
+        sCamera.aspect = w / h;
+        sCamera.position.z = w < 640 ? 1120 : 820;
+        sCamera.updateProjectionMatrix();
+        sRenderer.setSize(w, h);
+      }
+      window.addEventListener('resize', resizeOrbit);
+      resizeOrbit();
+
+      function animateOrbit() {
+        if (!reduceMotion) orbit.rotation.y += 0.0036;
+        camX += (pointerX - camX) * 0.05;
+        camY += (pointerY - camY) * 0.05;
+        sCamera.position.x = camX;
+        sCamera.position.y = camY;
+        sCamera.lookAt(0, 0, 0);
+
+        const rot = orbit.rotation.y;
+        const sin = Math.sin(rot);
+        const cos = Math.cos(rot);
+        nodes.forEach(({ el, obj, x, z }) => {
+          obj.rotation.y = -rot; // keep each label facing the camera
+          const zWorld = -x * sin + z * cos;
+          const facing = (zWorld / ORBIT_R + 1) / 2; // 0 = back, 1 = front
+          el.style.opacity = String(0.28 + 0.72 * facing);
+        });
+
+        sRenderer.render(sScene, sCamera);
+        requestAnimationFrame(animateOrbit);
+      }
+      animateOrbit();
+    }
+  </script>
+
+</body>
+</html>
