@@ -109,8 +109,12 @@
     .skill-stage { position: relative; height: 460px; overflow: hidden; margin: 0 -12px; }
     .skill-orbit.is-3d .chips { display: none; }
     .skill-orbit.is-3d .chip {
-      white-space: nowrap; background: rgba(20, 31, 54, 0.92); backdrop-filter: blur(6px);
-      border: 1px solid var(--line); padding: 9px 16px; font-size: 0.92rem;
+      white-space: nowrap;
+      background: rgba(20, 31, 54, 0.92);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--line);
+      padding: 9px 16px;
+      font-size: 0.92rem;
     }
     .skill-orbit.is-3d .chip.accent { border-color: rgba(124, 156, 255, 0.55); color: var(--accent-2); }
 
@@ -129,7 +133,8 @@
     .carousel.is-3d .projects { display: none; }
     .carousel.is-3d .project {
       width: 380px; height: 480px; margin: 0; padding: 26px;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5); backface-visibility: hidden;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5);
+      backface-visibility: hidden;
       border-color: rgba(79, 209, 197, 0.22);
     }
     .carousel.is-3d .project.is-front {
@@ -163,6 +168,7 @@
     .contact { text-align: center; }
     .contact p { color: var(--muted); max-width: 540px; margin: 0 auto 24px; }
     .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
     footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
 
     @media (max-width: 760px) {
@@ -224,7 +230,7 @@
           <p>
             I write code and solve problems. I have built a Python browser-automation project
             with tests and a real README, a full expense tracking web app, and a collection of
-            documented IT support cases.
+            IT support lab write-ups.
           </p>
           <p>
             I am looking for my first role as a junior software developer, junior AI engineer,
@@ -333,11 +339,28 @@
         </article>
 
         <article class="project">
+          <div class="tag">Python · Automation</div>
+          <h3>Job Posting Watcher</h3>
+          <p>
+            A command-line tool that checks public job boards and career pages, filters
+            postings with whole-word keyword and location rules, saves matches in SQLite, and
+            writes a Markdown digest of new jobs only. It never alerts on the same job twice,
+            keeps going when one source fails, and has an offline test suite on sample pages.
+          </p>
+          <div class="stack"><span>Python</span><span>SQLite</span><span>BeautifulSoup</span><span>Playwright</span><span>pytest</span></div>
+          <div class="links">
+            <a href="https://github.com/eldiablo67/job-posting-watcher" target="_blank" rel="noopener">View code →</a>
+          </div>
+        </article>
+
+        <article class="project">
           <div class="tag">IT Support · Documentation</div>
           <h3>IT Support Homelab</h3>
           <p>
-            Hands-on troubleshooting cases with diagnostic evidence and verified fixes. Includes a
-            written case study of a DNS resolution failure, how it was found, and how it was resolved.
+            Hands-on IT support lab built on Windows 11. One fully documented DNS resolution
+            case with diagnostic screenshots, root cause, verified fix, and an evidence
+            checklist, plus two guided lab exercises (a stopped printer spooler and a
+            high-CPU process) with step checklists.
           </p>
           <div class="stack"><span>Windows</span><span>Networking</span><span>DNS</span><span>Support</span></div>
           <div class="links">
@@ -426,12 +449,15 @@
       const r = Math.pow(Math.random(), 1.4) * RADIUS;
       const branch = (i % BRANCHES) / BRANCHES * Math.PI * 2;
       const spin = r * SPIN;
+
       const rx = Math.pow(Math.random(), RANDOM_POWER) * (Math.random() < 0.5 ? 1 : -1) * RANDOMNESS * r;
       const ry = Math.pow(Math.random(), RANDOM_POWER) * (Math.random() < 0.5 ? 1 : -1) * RANDOMNESS * r * 0.45;
       const rz = Math.pow(Math.random(), RANDOM_POWER) * (Math.random() < 0.5 ? 1 : -1) * RANDOMNESS * r;
+
       positions[i * 3]     = Math.cos(branch + spin) * r + rx;
       positions[i * 3 + 1] = ry + (Math.random() - 0.5) * 0.12;
       positions[i * 3 + 2] = Math.sin(branch + spin) * r + rz;
+
       const mixed = inside.clone().lerp(outside, r / RADIUS);
       colors[i * 3]     = mixed.r;
       colors[i * 3 + 1] = mixed.g;
@@ -443,8 +469,13 @@
     geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
     const material = new THREE.PointsMaterial({
-      size: 0.022, sizeAttenuation: true, vertexColors: true, transparent: true,
-      opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending
+      size: 0.022,
+      sizeAttenuation: true,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.95,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
     });
 
     const galaxy = new THREE.Points(geometry, material);
@@ -488,6 +519,7 @@
         galaxy.rotation.z = Math.sin(t * 0.08) * 0.05;
         stars.rotation.y = t * 0.01;
       }
+      // Gentle parallax follow from mouse
       galaxy.rotation.x += ((0.45 + targetY) - galaxy.rotation.x) * 0.03;
       camera.position.x += ((targetX * 0.6) - camera.position.x) * 0.04;
       camera.lookAt(0.4, 0, 0);
@@ -509,7 +541,7 @@
     const skyPos = new Float32Array(SKY_COUNT * 3);
     const skyCol = new Float32Array(SKY_COUNT * 3);
     const skyA = new THREE.Color('#7c9cff');
-    const skyB = new THREE.Color('#4fd1c5');
+    const skyB = new THREE.Color('#6ee7dc');
     for (let i = 0; i < SKY_COUNT; i++) {
       skyPos[i * 3] = (Math.random() - 0.5) * 36;
       skyPos[i * 3 + 1] = (Math.random() - 0.5) * 36;
@@ -565,7 +597,7 @@
 
       const count = cardEls.length;
       const step = (Math.PI * 2) / count;
-      const radius = 350;
+      const radius = Math.max(350, Math.round((count * 390) / (Math.PI * 2)));
       const items = [];
 
       cardEls.forEach((el, i) => {
@@ -590,17 +622,20 @@
       if (nextBtn) nextBtn.addEventListener('click', () => { target += step; });
 
       stage.addEventListener('pointerdown', (e) => {
-        dragging = true; lastX = e.clientX;
+        dragging = true;
+        lastX = e.clientX;
         try { stage.setPointerCapture(e.pointerId); } catch (_) {}
       });
       stage.addEventListener('pointermove', (e) => {
         if (!dragging) return;
-        const dx = e.clientX - lastX; lastX = e.clientX; target += dx * 0.011;
+        const dx = e.clientX - lastX;
+        lastX = e.clientX;
+        target += dx * 0.011;
       });
       const endDrag = (e) => {
         if (!dragging) return;
         dragging = false;
-        target = Math.round(target / step) * step;
+        target = Math.round(target / step) * step; // settle on the nearest card
         try { stage.releasePointerCapture(e.pointerId); } catch (_) {}
       };
       stage.addEventListener('pointerup', endDrag);
@@ -626,13 +661,13 @@
         const dt = cClock.getDelta();
         if (!reduceMotion && !dragging && !hovering) {
           autoWait += dt;
-          if (autoWait > 4.5) { target += step; autoWait = 0; }
+          if (autoWait > 4.5) { target += step; autoWait = 0; } // advance to the next card
         }
         current += (target - current) * 0.09;
         ring.rotation.y = current;
 
         items.forEach(({ el, angle }) => {
-          const facing = Math.cos(angle + current);
+          const facing = Math.cos(angle + current); // 1 = front, -1 = back
           const isFront = facing > 0.55;
           el.style.opacity = String(0.48 + 0.52 * Math.max(0, (facing + 1) / 2));
           el.style.pointerEvents = isFront ? 'auto' : 'none';
@@ -672,7 +707,7 @@
         el.remove();
         const y = 1 - (i / Math.max(1, chipCount - 1)) * 2;
         const rad = Math.sqrt(Math.max(0, 1 - y * y));
-        const theta = i * 2.39996323;
+        const theta = i * 2.39996323; // golden angle spreads labels evenly
         const px = Math.cos(theta) * rad * ORBIT_R;
         const pz = Math.sin(theta) * rad * ORBIT_R;
         const obj = new CSS3DObject(el);
@@ -712,9 +747,9 @@
         const sin = Math.sin(rot);
         const cos = Math.cos(rot);
         nodes.forEach(({ el, obj, x, z }) => {
-          obj.rotation.y = -rot;
+          obj.rotation.y = -rot; // keep each label facing the camera
           const zWorld = -x * sin + z * cos;
-          const facing = (zWorld / ORBIT_R + 1) / 2;
+          const facing = (zWorld / ORBIT_R + 1) / 2; // 0 = back, 1 = front
           el.style.opacity = String(0.28 + 0.72 * facing);
         });
 
