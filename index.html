@@ -342,14 +342,32 @@
           <div class="tag">Python · Automation</div>
           <h3>Job Posting Watcher</h3>
           <p>
-            A command-line tool that checks public job boards and career pages, filters
-            postings with whole-word keyword and location rules, saves matches in SQLite, and
-            writes a Markdown digest of new jobs only. It never alerts on the same job twice,
+            A command-line tool that checks public job-board APIs, career pages, the official
+            Job Bank Canada RSS feed and Indeed/LinkedIn job-alert emails (read-only over IMAP),
+            filters postings with whole-word keyword and location rules, saves matches in SQLite,
+            and writes a Markdown digest of new jobs only. It never alerts on the same job twice,
             keeps going when one source fails, and has an offline test suite on sample pages.
           </p>
           <div class="stack"><span>Python</span><span>SQLite</span><span>BeautifulSoup</span><span>Playwright</span><span>pytest</span></div>
           <div class="links">
             <a href="https://github.com/eldiablo67/job-posting-watcher" target="_blank" rel="noopener">View code →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="tag">AI · Python</div>
+          <h3>Ask My Docs</h3>
+          <p>
+            A local-first question-answering tool for my own documents. It cuts files into
+            chunks with line numbers, builds a vector index with hashing embeddings, searches by
+            cosine similarity plus a keyword re-rank, and answers with the source file and line
+            cited. It says "I don't know" below a score threshold, blocks passages with injected
+            instructions, has an optional Gemini answerer, a local web page, and an offline eval
+            and test suite that prove retrieval quality.
+          </p>
+          <div class="stack"><span>Python</span><span>RAG</span><span>Vector Search</span><span>Gemini API</span><span>pytest</span></div>
+          <div class="links">
+            <a href="https://github.com/eldiablo67/ask-my-docs" target="_blank" rel="noopener">View code →</a>
           </div>
         </article>
 
